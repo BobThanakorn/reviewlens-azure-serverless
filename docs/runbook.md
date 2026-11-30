@@ -153,3 +153,9 @@ All commands are PowerShell. Names come from `terraform -chdir=terraform/envs/de
 - **Root cause:** the federated credentials contain the immutable ids of the repository (incident 18), so credentials for the old repository do not match the new one.
 - **Fix:** read the new ids with `gh api repos/<owner>/<repo>`, update `github_oidc_repo` in `terraform/bootstrap/terraform.tfvars`, apply the bootstrap stack (2 credentials changed in place), then set the variables and secrets of `docs/github-setup.md` and push. The first Deploy on the new repository was green.
 - **Prevention:** do the bootstrap apply before the first push of any new repository.
+
+### 21. Action group test notification fails with `Free subscription not supported`
+- **Symptom:** `az monitor action-group test-notifications create` returns `(Conflict) Free subscription not supported`.
+- **Root cause:** the test-notification API is not available on free subscriptions such as Azure for Students. It is a platform limit, not a configuration error.
+- **Workaround:** check the receiver with `az monitor action-group show -g <rg> -n <action-group> --query emailReceivers`; `status: Enabled` means Azure accepts it. E-mail receivers need no confirmation link. A real alert is the only end-to-end proof.
+- **Prevention:** do not plan a test-notification step on this subscription type.
