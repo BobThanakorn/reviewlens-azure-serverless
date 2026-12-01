@@ -19,7 +19,7 @@ Reads Thai restaurant reviews every day, classifies each one with an LLM (sentim
 - **500** reviews ingested and classified in a 10-day backfill, none lost.
 - **77.4%** agreement with star ratings (387/500). Most disagreements are positive vs neutral, where the star rating itself is often the noisy side ([analysis](docs/evaluation.md#analysis)).
 - **0 secrets and nothing that bills while idle:** storage accounts have shared-key access disabled, every service authenticates with Entra ID, and Flex Consumption scales to zero.
-- **20 real incidents** found and fixed during the build, written up in the [runbook](docs/runbook.md).
+- **21 real incidents** found and fixed during the build, written up in the [runbook](docs/runbook.md).
 
 ## Tech stack
 
@@ -79,7 +79,7 @@ More detail: [`docs/architecture.md`](docs/architecture.md) and the ADRs in [`do
 | LLM integration (validation, retries, cost control) | [`src/common/classifier.py`](src/common/classifier.py), [ADR 000](docs/adr/000-ai-provider.md) |
 | Monitoring and alerting | [`modules/monitoring`](terraform/modules/monitoring) |
 | Testing and quality gates | [`tests`](tests), [`ci.yml`](.github/workflows/ci.yml) |
-| Troubleshooting | [`docs/runbook.md`](docs/runbook.md) (20 incidents from this build) |
+| Troubleshooting | [`docs/runbook.md`](docs/runbook.md) (21 incidents from this build) |
 | Evaluating an AI component | [`docs/evaluation.md`](docs/evaluation.md), [`scripts/evaluate.py`](scripts/evaluate.py) |
 
 ## Try it locally
