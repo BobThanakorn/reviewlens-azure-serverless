@@ -47,19 +47,11 @@ Reads Thai restaurant reviews every day, classifies each one with an LLM (sentim
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  SRC[(source chunks)] -->|timer / backfill| ING[func-pipeline<br/>ingest]
-  ING --> RAW[(Blob: raw/)]
-  RAW -->|BlobCreated| EG{{Event Grid}}
-  EG -->|managed identity| Q[[Storage queue]]
-  Q --> ENR[func-pipeline<br/>enrich]
-  ENR <-->|classify| AOAI[Azure OpenAI<br/>gpt-5-nano]
-  ENR --> PROC[(Blob: processed/)]
-  Q -. 3 failures .-> PQ[[poison queue + alert]]
-  PROC --> API[func-api<br/>read-only]
-  API --> WEB[Dashboard<br/>static website]
-```
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="ReviewLens architecture: Azure Functions, Storage, Event Grid, Azure OpenAI, Application Insights, with a GitHub Actions OIDC deploy path" width="100%" />
+</p>
+
+<sub>Diagram drawn with the Microsoft Azure Architecture Icons. A text version with the full data flow is in [`docs/architecture.md`](docs/architecture.md).</sub>
 
 1. **Ingest:** a timer at 01:00 UTC (08:00 Bangkok) copies the next 50-review chunk into `raw/dt=<date>/`. `POST /api/ops/backfill` does the same for N days. The cursor is a state blob updated with an ETag condition, so concurrent runs cannot double-ingest.
 2. **Event:** Event Grid turns each new raw blob into a queue message, delivered with the topic's managed identity.
