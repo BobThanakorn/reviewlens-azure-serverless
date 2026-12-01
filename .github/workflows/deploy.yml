@@ -3,6 +3,11 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # Docs-only changes do not touch Azure; skip the 6-minute deploy.
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "LICENSE"
   workflow_dispatch:
     inputs:
       smoke_backfill_days:

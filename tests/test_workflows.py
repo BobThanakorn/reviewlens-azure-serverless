@@ -65,6 +65,12 @@ def test_apply_identity_is_only_used_by_main_branch_workflows():
     assert "AZURE_CLIENT_ID_APPLY" in steps_text(deploy["jobs"]["deploy"])
 
 
+def test_deploy_skips_docs_only_pushes():
+    ignored = load("deploy.yml")[True]["push"]["paths-ignore"]
+    assert {"docs/**", "**/*.md"} <= set(ignored)
+    assert not any(p.startswith(("src", "terraform", "web", "scripts")) for p in ignored)
+
+
 def test_oidc_token_only_granted_to_jobs_that_log_in():
     for name in ("ci.yml", "deploy.yml", "destroy.yml"):
         for job_name, job in load(name)["jobs"].items():
